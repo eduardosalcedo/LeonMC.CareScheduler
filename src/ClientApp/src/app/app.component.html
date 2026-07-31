@@ -1,5 +1,5 @@
 <h1>{{ title }}</h1>
 <p><em>All data shown is synthetic and used for training purposes only.</em></p>
 
-<app-patient-list></app-patient-list>
-<app-appointment-list></app-appointment-list>
+<app-patient-list (patientSelected)="onPatientSelected($event)"></app-patient-list>
+<app-appointment-list [patient]="selectedPatient"></app-appointment-list>

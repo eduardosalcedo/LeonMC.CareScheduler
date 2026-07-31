@@ -1,10 +1,20 @@
+using System.Text.Json.Serialization;
 using LeonMC.CareScheduler.Api.Data;
 using LeonMC.CareScheduler.Api.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+// NOTE (training exercise): EF Core's navigation fixup wires Appointment.Provider and
+// Provider.Appointments to each other automatically, which creates a cycle for the JSON
+// serializer (Appointment -> Provider -> Appointments -> Appointment -> ...).
+// IgnoreCycles is the quick fix; a more production-ready approach is returning DTOs
+// instead of EF entities directly from controllers -- a good candidate refactor task.
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+    });
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 

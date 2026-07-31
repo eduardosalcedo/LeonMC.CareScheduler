@@ -1,20 +1,39 @@
-import { Component, OnInit } from '@angular/core';
-import { Appointment } from '../models';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Appointment, Patient } from '../models';
 import { AppointmentService } from '../services/appointment.service';
+
+// Mirrors the AppointmentStatus enum in src/Api/Models/Appointment.cs
+const STATUS_LABELS: Record<number, string> = {
+  0: 'Scheduled',
+  1: 'Confirmed',
+  2: 'Checked In',
+  3: 'Completed',
+  4: 'Cancelled',
+  5: 'No Show',
+};
 
 @Component({
   selector: 'app-appointment-list',
   templateUrl: './appointment-list.component.html',
 })
-export class AppointmentListComponent implements OnInit {
+export class AppointmentListComponent implements OnChanges {
+  @Input() patient: Patient | null = null;
+
   appointments: Appointment[] = [];
-  loading = true;
-  patientId = 1; // training sample: hardcoded for demo purposes
+  loading = false;
+  statusLabels = STATUS_LABELS;
 
   constructor(private appointmentService: AppointmentService) {}
 
-  ngOnInit(): void {
-    this.appointmentService.getForPatient(this.patientId).subscribe((appointments) => {
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['patient'] && this.patient) {
+      this.loadAppointments(this.patient.id);
+    }
+  }
+
+  private loadAppointments(patientId: number): void {
+    this.loading = true;
+    this.appointmentService.getForPatient(patientId).subscribe((appointments) => {
       this.appointments = appointments;
       this.loading = false;
     });

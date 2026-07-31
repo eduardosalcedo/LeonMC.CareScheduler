@@ -37,6 +37,7 @@ public static class SeedData
         var appointments = new List<Appointment>
         {
             new() { PatientId = patients[0].Id, ProviderId = providers[0].Id, StartTime = today.AddDays(1).AddHours(9), EndTime = today.AddDays(1).AddHours(9).AddMinutes(30), VisitType = "Annual Physical" },
+            new() { PatientId = patients[0].Id, ProviderId = providers[2].Id, StartTime = today.AddDays(5).AddHours(14), EndTime = today.AddDays(5).AddHours(14).AddMinutes(30), VisitType = "Lab Review", Status = AppointmentStatus.Confirmed },
             new() { PatientId = patients[1].Id, ProviderId = providers[1].Id, StartTime = today.AddDays(1).AddHours(10), EndTime = today.AddDays(1).AddHours(10).AddMinutes(45), VisitType = "Follow-up" },
             new() { PatientId = patients[2].Id, ProviderId = providers[2].Id, StartTime = today.AddDays(2).AddHours(13), EndTime = today.AddDays(2).AddHours(13).AddMinutes(30), VisitType = "Lab Review" },
             new() { PatientId = patients[3].Id, ProviderId = providers[0].Id, StartTime = today.AddDays(2).AddHours(9).AddMinutes(30), EndTime = today.AddDays(2).AddHours(10), VisitType = "Follow-up" },

@@ -1,6 +1,7 @@
 <section>
   <h2>Patients</h2>
   <p *ngIf="loading">Loading patients…</p>
+  <p *ngIf="!loading"><em>Click a row to view that patient's appointments below.</em></p>
   <table *ngIf="!loading">
     <thead>
       <tr>
@@ -10,7 +11,12 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let patient of patients">
+      <tr
+        *ngFor="let patient of patients"
+        (click)="select(patient)"
+        [style.cursor]="'pointer'"
+        [style.fontWeight]="patient.id === selectedPatientId ? 'bold' : 'normal'"
+      >
         <td>{{ patient.firstName }} {{ patient.lastName }}</td>
         <td>{{ patient.preferredLanguage }}</td>
         <td>{{ patient.primaryProviderName }}</td>
