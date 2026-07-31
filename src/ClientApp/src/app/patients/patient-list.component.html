@@ -1,0 +1,20 @@
+<section>
+  <h2>Patients</h2>
+  <p *ngIf="loading">Loading patients…</p>
+  <table *ngIf="!loading">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Preferred Language</th>
+        <th>Primary Provider</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let patient of patients">
+        <td>{{ patient.firstName }} {{ patient.lastName }}</td>
+        <td>{{ patient.preferredLanguage }}</td>
+        <td>{{ patient.primaryProviderName }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

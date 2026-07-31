@@ -1,0 +1,22 @@
+<section>
+  <h2>Upcoming Appointments (Patient #{{ patientId }})</h2>
+  <p *ngIf="loading">Loading appointments…</p>
+  <table *ngIf="!loading">
+    <thead>
+      <tr>
+        <th>Start</th>
+        <th>Visit Type</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let appt of appointments">
+        <td>{{ appt.startTime | date: 'short' }}</td>
+        <td>{{ appt.visitType }}</td>
+        <td>{{ appt.status }}</td>
+        <td><button (click)="cancel(appt.id)">Cancel</button></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
